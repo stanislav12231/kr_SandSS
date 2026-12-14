@@ -1,0 +1,32 @@
+package bg.uevarna.vpj.kr_sandss;
+
+import java.sql.*;
+
+public class Connect implements AutoCloseable {
+
+    private static final String DEFAULT_URL = "jdbc:sqlite:GearLogic.db";
+    private final Connection conn;
+
+    public Connect() throws SQLException {
+        this(DEFAULT_URL);
+    }
+
+    public Connect(String url) throws SQLException {
+        this.conn = DriverManager.getConnection(url);
+    }
+
+    public Connection getConnection() {
+        return conn;
+    }
+
+    @Override
+    public void close() {
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+            }
+        } catch (SQLException ex) {
+            System.err.println("Грешка при затваряне на връзката: " + ex.getMessage());
+        }
+    }
+}
