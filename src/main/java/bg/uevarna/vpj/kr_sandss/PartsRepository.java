@@ -48,6 +48,33 @@ public class PartsRepository {
         }
         return list;
     }
+    public List<Parts> getLowStockParts()
+    {
+        List<Parts> list = new ArrayList<>();
+        String sql ="select * from parts where quantity<5";
+        
+        try (PreparedStatement pstmt = conn.prepareStatement(sql); ResultSet rs = pstmt.executeQuery())
+        {
+            while(rs.next())
+            {
+                Parts p = new Parts
+                       (
+                               rs.getInt("ID_part"),
+                rs.getInt("quantity"),
+                rs.getDouble("price"),
+                rs.getString("name"),
+                rs.getString("category")
+                        );
+                list.add(p);
+            }
+        }
+        catch(SQLException e)
+        {
+            System.out.println("greshka pri tyrsene na namalqvashta chast: " + e.getMessage());
+        }
+        return list;
+    
+    }
     
     
     public List<Parts> searchParts(String keyword) {
